@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: "http://localhost:5000/api",
+    baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
     headers: {
         "Content-Type": "application/json"
     }
@@ -22,5 +22,15 @@ API.interceptors.request.use(
         return Promise.reject(error);
     }
 );
+
+API.interceptors.response.use((response) => response, (error) => {
+    if (error.response?.status === 401) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        window.dispatchEvent(new Event("reclaim:unauthorized"));
+        if (window.location.pathname !== "/login") window.location.assign("/login");
+    }
+    return Promise.reject(error);
+});
 
 export default API;

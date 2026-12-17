@@ -82,9 +82,15 @@ const getMyClaims = async (req, res) => {
                 claim.itemId.userId.toString() === req.user._id.toString()
         );
 
+        const submittedClaims = await Claim.find({ claimantId: req.user._id })
+            .populate("itemId")
+            .populate("claimantId", "name email")
+            .sort({ createdAt: -1 });
+
         return res.status(200).json({
             count: myClaims.length,
-            claims: myClaims
+            claims: myClaims,
+            submittedClaims
         });
 
     } catch (error) {

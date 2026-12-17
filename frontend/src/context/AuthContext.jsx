@@ -1,16 +1,23 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import API from "../services/api";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(
-        JSON.parse(localStorage.getItem("user")) || null
-    );
+    const [user, setUser] = useState(() => {
+        try { return JSON.parse(localStorage.getItem("user")) || null; }
+        catch { localStorage.removeItem("user"); return null; }
+    });
 
     const [token, setToken] = useState(
         localStorage.getItem("token") || null
     );
+
+    useEffect(() => {
+        const clearSession = () => { setToken(null); setUser(null); };
+        window.addEventListener("reclaim:unauthorized", clearSession);
+        return () => window.removeEventListener("reclaim:unauthorized", clearSession);
+    }, []);
 
     // REGISTER
     const register = async (userData) => {

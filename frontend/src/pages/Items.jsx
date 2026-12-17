@@ -1,0 +1,12 @@
+import { useEffect, useState } from "react";
+import API from "../services/api";
+import { Link } from "react-router-dom";
+import { ItemCard, PageFrame } from "../components";
+
+const categories=["Electronics","Documents","Clothing","Accessories","Books","Other"];
+export default function Items(){const [items,setItems]=useState([]),[filters,setFilters]=useState({search:"",category:"",location:"",type:""}),[loading,setLoading]=useState(true),[error,setError]=useState(""),[pendingClaimIds,setPendingClaimIds]=useState([]);
+ useEffect(()=>{const timer=setTimeout(()=>{setLoading(true);setError("");API.get("/items",{params:Object.fromEntries(Object.entries(filters).filter(([,v])=>v))}).then(r=>setItems(r.data.items||[])).catch(e=>setError(e.response?.data?.message||"Could not load items.")).finally(()=>setLoading(false));},250);return()=>clearTimeout(timer);},[filters]);
+ useEffect(()=>{API.get("/claims").then(r=>setPendingClaimIds((r.data.submittedClaims||[]).filter(c=>c.status==="Pending").map(c=>String(c.itemId?._id||c.itemId)))).catch(()=>{});},[]);
+ const change=(e)=>setFilters(f=>({...f,[e.target.name]:e.target.value}));
+ return <PageFrame eyebrow="COMMUNITY LISTINGS" title="Browse items" description="Search reported lost and found belongings, then open a listing to see more." actions={<Link className="button-primary" to="/report-lost">+ Report an item</Link>}><section className="filter-panel"><input name="search" value={filters.search} onChange={change} placeholder="Search title or description" aria-label="Search title or description"/><select name="category" value={filters.category} onChange={change}><option value="">All categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select><input name="location" value={filters.location} onChange={change} placeholder="Filter by location" aria-label="Filter by location"/><select name="type" value={filters.type} onChange={change}><option value="">Lost &amp; found</option><option>Lost</option><option>Found</option></select></section>{error&&<div className="alert-error">{error}</div>}{loading?<p className="state-message">Loading listings…</p>:items.length?<div className="listing-grid">{items.map(item=><ItemCard key={item._id} item={item} allowClaim hasPendingClaim={pendingClaimIds.includes(String(item._id))}/>)}</div>:<div className="empty-state"><h3>No items match those filters</h3><p>Try broadening your search or adjusting the filters.</p></div>}</PageFrame>;
+}
