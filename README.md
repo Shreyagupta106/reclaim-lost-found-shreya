@@ -220,3 +220,20 @@ GitHub: https://github.com/Shreyagupta106
 ---
 
 *RECLAIM – Helping lost belongings find their way back.*
+
+## Screenshots
+
+### Landing Page
+![Landing Page](screenshots/landing-page.png)
+
+### Login Page
+![Login Page](screenshots/login-page.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard-page.png)
+
+### Report Lost / Found
+![Reporting Page](screenshots/reporting-page.png)
+
+### Claims
+![Claims Page](screenshots/claims-page.png)
