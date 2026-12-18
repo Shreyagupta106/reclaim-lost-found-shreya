@@ -177,7 +177,7 @@ npm run build
 
 ## AI-Assisted Development Experience
 
-AI tools were used as development assistants during the project.
+AI tools were used as development assistants during the project. Their suggestions and generated code were reviewed and tested rather than treated as automatically correct.
 
 ### Development Activities
 
@@ -185,7 +185,9 @@ AI tools were used as development assistants during the project.
 
 2. **Backend Development:** ChatGPT provided implementation guidance for authentication, item management, claims, and matching APIs. API workflows were independently tested.
 
-3. **Code Review:** Code0 was used to review the GitHub repository and identify architectural issues, missing frontend workflows, and potential improvements.
+3. **Code Review with Code0:** Code0 was used to review the GitHub repository, inspect the project structure, and identify architectural issues, missing frontend workflows, and potential improvements.
+   - **Independent Verification:** Reviewed the identified issues in VS Code, inspected relevant source files, and manually tested application workflows.
+   - **Outcome:** The review findings helped identify areas requiring improvement and guided subsequent development and verification.
 
 4. **Frontend Implementation:** OpenAI Codex in VS Code was used to inspect and assist with implementing frontend pages, navigation, claims functionality, and UI improvements.
 
